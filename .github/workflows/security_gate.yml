@@ -1,0 +1,31 @@
+name: Security & Code Quality Gate
+
+on:
+  pull_request:
+    branches: [prod]
+  push:
+    branches: [prod]
+  workflow_dispatch:
+
+jobs:
+  security-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install --no-cache-dir pytest pandas
+
+      - name: Run security and code quality gate
+        run: python test/run_pipeline_checks.py
+
+      - name: Upload test execution results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pipeline-test-execution-results
+          path: test/pipeline_test_execution_results.csv
