@@ -2,9 +2,9 @@ name: Security & Code Quality Gate
 
 on:
   pull_request:
-    branches: [prod, development]
+    branches: [prod]
   push:
-    branches: [development]
+    branches: [prod]
   workflow_dispatch:
 
 jobs:
